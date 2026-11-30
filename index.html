@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kushal's Kitchen — Food blog di Kushal Bhowon</title>
+  <meta name="description" content="Il food blog di Kushal Bhowon: ricette di cucina italiana contemporanea, piatti impiattati come al ristorante e consigli dalla cucina.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Kushal's Kitchen, home">
+        <span class="logo-mark" aria-hidden="true">K</span>
+        <span class="logo-text"><strong>Kushal's Kitchen</strong><small>Food Blog</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Apri il menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Principale">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="ricette.html">Tutte le ricette</a></li>
+          <li><a href="chi-sono.html">Chi sono</a></li>
+        </ul>
+        <div class="social">
+          <a href="https://www.instagram.com/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.facebook.com/" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg></a>
+        </div>
+      </nav>
+      <div class="social">
+        <a href="https://www.instagram.com/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.facebook.com/" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <section class="hero-title" aria-labelledby="titolo">
+      <h1 id="titolo">Kushal's Kitchen</h1>
+      <p>Cucina italiana contemporanea, un piatto alla volta</p>
+    </section>
+
+    <section class="strip" aria-label="Piatti in evidenza">
+      <button class="strip-btn strip-btn--prev" type="button" data-dir="prev" aria-label="Foto precedente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="strip-track">
+        <figure class="strip-item"><a href="ricetta.html?r=pollo-cavolo"><img src="img/pollo-cavolo.JPG" alt="Pollo con salsa al peperone e cavolo rosso arrostito, tenuto in mano in cucina" width="1600" height="700"><figcaption>Pollo, cavolo rosso e peperone</figcaption></a></figure>
+        <figure class="strip-item"><a href="ricetta.html?r=mezze-maniche"><img src="img/mezze-maniche.jpg" alt="Mezze maniche in piedi su pesto di prezzemolo con tartare e pomodorini" width="1600" height="700"><figcaption>Mezze maniche, tartare e pesto</figcaption></a></figure>
+        <figure class="strip-item"><a href="ricetta.html?r=spiedini-manzo"><img src="img/spiedini-manzo.jpg" alt="Spiedini di manzo su pan brioche con riduzione al vino rosso" width="1600" height="700"><figcaption>Picanha con riduzione di Vino Rosso</figcaption></a></figure>
+        <figure class="strip-item"><a href="ricetta.html?r=pera-caramellata"><img src="img/pera-caramellata.jpg" alt="Pera caramellata con crema e crumble" width="1600" height="700" loading="lazy"><figcaption>Pera caramellata e crumble</figcaption></a></figure>
+      </div>
+      <button class="strip-btn strip-btn--next" type="button" data-dir="next" aria-label="Foto successiva">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </section>
+
+    <section class="section" aria-labelledby="chi-e">
+      <div class="container about-teaser">
+        <img class="reveal" src="img/crostini-tartare-sm.jpg" alt="Crostini di tartare su un piatto bianco appoggiato su un tavolo a scacchi" width="540" height="720" loading="lazy">
+        <div class="about-teaser-text reveal">
+          <span class="eyebrow">Benvenuti</span>
+          <h2 id="chi-e">Chi è Kushal</h2>
+          <p class="role">Cuoco · Cucina italiana contemporanea</p>
+          <!-- TESTO SEGNAPOSTO: sostituire con la bio reale -->
+          <p>Ciao, sono Kushal. Passo le giornate in una cucina professionale e le sere a pensare al prossimo piatto.</p>
+          <p>Qui raccolgo le ricette che nascono al lavoro e quelle che provo a casa: piatti curati nell'impiattamento ma pensati per essere rifatti anche nella tua cucina.</p>
+          <a class="btn btn--ghost" href="chi-sono.html">Leggi la mia storia
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <img class="reveal" src="img/semifreddo-caramello-sm.jpg" alt="Semifreddo con gianduia e fili di caramello su crumble" width="540" height="720" loading="lazy">
+      </div>
+    </section>
+
+    <section class="quote-band" aria-label="Citazione">
+      <div class="container">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 3 4.5 6.7 4.5c2 0 3.6 1.1 4.3 2.6h2c.7-1.5 2.3-2.6 4.3-2.6 3.7 0 5.7 3.9 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>
+        <blockquote>“Un piatto racconta sempre chi lo ha cucinato.”</blockquote>
+        <cite>Kushal Bhowon</cite>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ultime">
+      <div class="container">
+        <div class="section-head">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5a2 2 0 0 0 2 2M9 3v5a2 2 0 0 1-2 2M17 21V3c-2 1-3 4-3 7s1 3 3 3"/></svg>
+          <h2 id="ultime">Ultime ricette</h2>
+        </div>
+        <div class="recipe-grid" data-latest-recipes="6">
+          <noscript><p>Attiva JavaScript per vedere le ricette, oppure <a href="ricette.html">vai all'elenco</a>.</p></noscript>
+        </div>
+        <div class="section-cta"><a class="btn" href="ricette.html">Vedi tutte le ricette</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="index.html" aria-label="Kushal's Kitchen, home">
+            <span class="logo-mark" aria-hidden="true">K</span>
+            <span class="logo-text"><strong>Kushal's Kitchen</strong><small>Food Blog</small></span>
+          </a>
+          <p class="footer-tagline">Ricette e piatti di Kushal Bhowon, dalla cucina del ristorante a quella di casa.</p>
+        </div>
+        <nav aria-label="Pagine">
+          <h2>Pagine</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="ricette.html">Tutte le ricette</a></li>
+            <li><a href="chi-sono.html">Chi sono</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Seguimi</h2>
+          <div class="social">
+            <a href="https://www.instagram.com/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.facebook.com/" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Kushal Bhowon. Tutti i diritti riservati.</span>
+        <span>Foto: Kushal Bhowon</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
