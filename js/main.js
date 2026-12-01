@@ -186,3 +186,63 @@
   }
   observeReveals();
 })();
+
+
+
+function initBackgroundMusic() {
+  const audio = document.createElement("audio");
+  audio.src = "audio/soundtrack.mp3";
+  audio.loop = true;
+  audio.volume = 0.3;
+  document.body.appendChild(audio);
+
+  const btn = document.createElement("button");
+  btn.className = "music-btn";
+  btn.setAttribute("aria-label", "Attiva o disattiva musica di sottofondo");
+  btn.innerHTML = "🔇";
+  document.body.appendChild(btn);
+
+  const isPlaying = localStorage.getItem("siteMusicPlaying") === "true";
+  const savedTime = parseFloat(localStorage.getItem("siteMusicTime")) || 0;
+  audio.currentTime = savedTime;
+
+  const updateUI = (playing) => {
+    btn.innerHTML = playing ? "🔊" : "🔇";
+    btn.classList.toggle("playing", playing);
+  };
+
+  if (isPlaying) {
+    audio.play()
+      .then(() => updateUI(true))
+      .catch(() => {
+        updateUI(false);
+        const resumeOnInteraction = () => {
+          audio.play().then(() => {
+            updateUI(true);
+            localStorage.setItem("siteMusicPlaying", "true");
+          });
+          document.removeEventListener("click", resumeOnInteraction);
+        };
+        document.addEventListener("click", resumeOnInteraction);
+      });
+  }
+
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (audio.paused) {
+      audio.play();
+      updateUI(true);
+      localStorage.setItem("siteMusicPlaying", "true");
+    } else {
+      audio.pause();
+      updateUI(false);
+      localStorage.setItem("siteMusicPlaying", "false");
+    }
+  });
+
+  window.addEventListener("beforeunload", () => {
+    localStorage.setItem("siteMusicTime", audio.currentTime);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", initBackgroundMusic);
