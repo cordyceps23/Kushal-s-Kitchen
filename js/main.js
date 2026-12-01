@@ -187,62 +187,83 @@
   observeReveals();
 })();
 
+/* ---------- Musica di sottofondo ----------
+   Note per i telefoni:
+   - iPhone e Android bloccano l'audio finché la persona non tocca la pagina:
+     la musica parte al primo tocco/click se era accesa nella pagina precedente.
+   - Su iPhone "beforeunload" non scatta: la posizione si salva con "pagehide".
+   - Su iPhone il volume via codice è ignorato: decide il tasto volume del telefono.
+   - Il file si scarica solo quando serve (preload="none"), per non consumare dati. */
+(function () {
+  "use strict";
+  var KEY_ON = "siteMusicPlaying", KEY_T = "siteMusicTime";
 
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
-function initBackgroundMusic() {
-  const audio = document.createElement("audio");
+  var audio = document.createElement("audio");
   audio.src = "audio/soundtrack.mp3";
   audio.loop = true;
-  audio.volume = 0.3;
+  audio.preload = "none";
+  audio.setAttribute("playsinline", "");
+  try { audio.volume = 0.3; } catch (e) {}
   document.body.appendChild(audio);
 
-  const btn = document.createElement("button");
+  var ICON_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  var ICON_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+
+  var btn = document.createElement("button");
+  btn.type = "button";
   btn.className = "music-btn";
-  btn.setAttribute("aria-label", "Attiva o disattiva musica di sottofondo");
-  btn.innerHTML = "🔇";
+  btn.setAttribute("aria-label", "Musica di sottofondo");
   document.body.appendChild(btn);
 
-  const isPlaying = localStorage.getItem("siteMusicPlaying") === "true";
-  const savedTime = parseFloat(localStorage.getItem("siteMusicTime")) || 0;
-  audio.currentTime = savedTime;
-
-  const updateUI = (playing) => {
-    btn.innerHTML = playing ? "🔊" : "🔇";
+  function updateUI() {
+    var playing = !audio.paused;
+    btn.innerHTML = playing ? ICON_ON : ICON_OFF;
+    btn.setAttribute("aria-pressed", String(playing));
     btn.classList.toggle("playing", playing);
-  };
+  }
+  audio.addEventListener("play", updateUI);
+  audio.addEventListener("pause", updateUI);
+  updateUI();
 
-  if (isPlaying) {
-    audio.play()
-      .then(() => updateUI(true))
-      .catch(() => {
-        updateUI(false);
-        const resumeOnInteraction = () => {
-          audio.play().then(() => {
-            updateUI(true);
-            localStorage.setItem("siteMusicPlaying", "true");
-          });
-          document.removeEventListener("click", resumeOnInteraction);
-        };
-        document.addEventListener("click", resumeOnInteraction);
-      });
+  // riprende dal punto salvato, ma solo quando i metadati sono pronti
+  // (impostare currentTime prima va in errore su alcuni iPhone)
+  var savedTime = parseFloat(get(KEY_T)) || 0;
+  audio.addEventListener("loadedmetadata", function () {
+    if (savedTime > 0 && savedTime < audio.duration) {
+      try { audio.currentTime = savedTime; } catch (e) {}
+    }
+  }, { once: true });
+
+  function start() {
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () { updateUI(); });
+    return p;
   }
 
-  btn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (audio.paused) {
-      audio.play();
-      updateUI(true);
-      localStorage.setItem("siteMusicPlaying", "true");
-    } else {
-      audio.pause();
-      updateUI(false);
-      localStorage.setItem("siteMusicPlaying", "false");
-    }
+  // se l'utente aveva acceso la musica, ripartiamo al primo gesto sulla pagina
+  var GESTI = ["click", "touchend", "keydown"];
+  function onFirstGesture(e) {
+    if (e.target && e.target.closest && e.target.closest(".music-btn")) return;
+    GESTI.forEach(function (t) { document.removeEventListener(t, onFirstGesture, true); });
+    if (audio.paused) start();
+  }
+  if (get(KEY_ON) === "true") {
+    var p = start(); // su PC spesso parte subito
+    if (p && p.catch) p.catch(function () {
+      GESTI.forEach(function (t) { document.addEventListener(t, onFirstGesture, true); });
+    });
+  }
+
+  btn.addEventListener("click", function () {
+    GESTI.forEach(function (t) { document.removeEventListener(t, onFirstGesture, true); });
+    if (audio.paused) { set(KEY_ON, "true"); start(); }
+    else { set(KEY_ON, "false"); audio.pause(); }
   });
 
-  window.addEventListener("beforeunload", () => {
-    localStorage.setItem("siteMusicTime", audio.currentTime);
-  });
-}
-
-document.addEventListener("DOMContentLoaded", initBackgroundMusic);
+  function saveTime() { if (!isNaN(audio.currentTime) && audio.currentTime > 0) set(KEY_T, String(audio.currentTime)); }
+  window.addEventListener("pagehide", saveTime);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") saveTime(); });
+})();

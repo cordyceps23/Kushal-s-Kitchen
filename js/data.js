@@ -42,26 +42,26 @@ window.RICETTE = [
     categoria: "Antipasti",
     data: "2026-11-14",
     tempo: "20 minuti",
-    porzioni: "1/2",
+    porzioni: "1-2",
     difficolta: "Media",
     orientamento: "orizzontale",
-    alt: "Tre spiedini di Picanha piastrato su Cube di Shokupan tostato, con scaglie di formaggio, basilico e riduzione di vino rosso",
-    intro: "Picanha al sangue cotto alla piastra accompagnata con dello Cube di Shokupan al burro, mousse di philadelphia e con della colata della Riduzione di Vino Rosso infine con dell'olio al limone, Scaglie di Grana e infine del Basilico fresco.",
+    alt: "Tre spiedini di picanha piastrata su cubi di shokupan tostato, con scaglie di formaggio, basilico e riduzione di vino rosso",
+    intro: "Picanha al sangue cotta alla piastra, servita su cubi di shokupan al burro con mousse di philadelphia e una colata di riduzione al vino rosso. Per finire olio al limone, scaglie di grana e basilico fresco.",
     ingredienti: [
       "3 pezzi Cube Shokupan al burro",
       "3 spiedini di Picanha da 40g l'uno",
-      "100ml di vino rosso",
+      "100 ml di vino rosso",
+      "1 cipolla rossa, 1 cucchiaio di aceto balsamico",
       "Olio al limone q.b",
-      "Mousse di philadelphia q.b",
+      "50 g di philadelphia e 100 ml di panna per la mousse",
       "Grana stagionato a scaglie",
       "Basilico fresco, sale, zucchero"
     ],
     procedimento: [
-      "Riduzione al vino rosso, In una padella, far appassire la cipolla rossa con lo zucchero, l’aceto balsamico e mezzo bicchiere d’acqua. Lasciare cuocere a fuoco medio, mescolando di tanto in tanto, fino a ottenere una riduzione caramellata. A questo punto, aggiungere il vino rosso e proseguire la cottura a fuoco dolce per alcuni minuti, lasciando evaporare la parte alcolica e ridurre il composto fino a raggiungere una consistenza densa e vellutata. Infine, filtrare la preparazione attraverso un setaccio a maglia fine, così da eliminare i residui della cipolla e ottenere una salsa liscia, lucida, concentrata e dal gusto intenso, ideale per accompagnare e valorizzare il piatto.",
+      "Riduzione al vino rosso: in una padella, far appassire la cipolla rossa con lo zucchero, l’aceto balsamico e mezzo bicchiere d’acqua. Lasciare cuocere a fuoco medio, mescolando di tanto in tanto, fino a ottenere una riduzione caramellata. A questo punto, aggiungere il vino rosso e proseguire la cottura a fuoco dolce per alcuni minuti, lasciando evaporare la parte alcolica e ridurre il composto fino a raggiungere una consistenza densa e vellutata. Infine, filtrare la preparazione attraverso un setaccio a maglia fine, così da eliminare i residui della cipolla e ottenere una salsa liscia, lucida, concentrata e dal gusto intenso, ideale per accompagnare e valorizzare il piatto.",
       "Picanha piastrata per ottenere la reazione di Maillard e all'interno al sangue.",
       "3 Cube di Shokupan tostato in padella al burro.",
-      "Taglia il pan brioche in rettangoli e tostalo in padella con il burro fino a doratura.",
-      "Mousse di philadelphia, aggiungere 50g di philadelphia e 100ml di panna e montare tutto lentamente per ottenere una crema."
+      "Mousse di philadelphia: aggiungere 50g di philadelphia e 100ml di panna e montare tutto lentamente per ottenere una crema."
     ],
     consiglio: "Se la riduzione diventa troppo densa, aggiungi un cucchiaio d'acqua calda fuori dal fuoco: torna lucida in un attimo."
   },

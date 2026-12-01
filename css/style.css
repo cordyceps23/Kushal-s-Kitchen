@@ -9,8 +9,8 @@
   --ink-soft: #4a4a4a;       /* testo secondario (contrasto 8.9:1 su bianco) */
   --paper: #ffffff;
   --blush: #fbeef2;          /* rosa chiarissimo: fasce e sfondi */
-  --pink: #e67255;           /* rosa decorativo: logo, linee, dettagli */
-  --pink-deep: #eb3908;      /* rosa scuro per link e testo (5.9:1 su bianco) */
+  --pink: #e67255;           /* corallo decorativo: logo, linee, dettagli */
+  --pink-deep: #c93106;      /* corallo scuro per link e testo piccolo (5.3:1 su bianco; #eb3908 era 4.1:1, poco leggibile) */
   --line: #e9dde1;
 
   /* tipografia */
@@ -386,38 +386,24 @@ h1, h2, h3 {
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
 
 
-/* Pulsante Musica di Sottofondo */
+/* ---------- Pulsante musica di sottofondo ---------- */
 .music-btn {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 9999;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background-color: #222; /* Puoi adattarlo al colore principale del tuo sito */
-  color: #fff;
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  position: fixed; z-index: 60;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 48px; height: 48px; border-radius: 50%;
+  display: grid; place-items: center; padding: 0; cursor: pointer;
+  background: var(--ink); color: var(--paper);
+  border: 2px solid var(--pink);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+  touch-action: manipulation;
+  transition: background-color .2s var(--ease), color .2s var(--ease);
 }
-
-.music-btn:hover {
-  transform: scale(1.08);
-  background-color: #444;
-}
-
-.music-btn.playing {
-  animation: pulse-music 2s infinite;
-}
-
+.music-btn svg { width: 22px; height: 22px; }
+.music-btn:hover { background: var(--pink); color: var(--ink); }
+.music-btn.playing { animation: pulse-music 2s infinite; }
 @keyframes pulse-music {
-  0% { box-shadow: 0 0 0 0 rgba(34, 34, 34, 0.6); }
-  70% { box-shadow: 0 0 0 12px rgba(34, 34, 34, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(34, 34, 34, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(230, 114, 85, .7); }
+  70% { box-shadow: 0 0 0 12px rgba(230, 114, 85, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(230, 114, 85, 0); }
 }
